@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h5 fw-semibold mb-2">Iris Verification (Laptop Camera Simulation)</h1>
+          <div class="text-muted small mb-3">
+            This is a simulation capture using your browser camera. Ensure your device has a webcam and allow permissions.
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-7">
+              <div class="ratio ratio-4x3 border rounded bg-dark overflow-hidden">
+                <video id="video" autoplay playsinline></video>
+              </div>
+              <div class="d-flex gap-2 mt-3">
+                <button class="btn btn-outline-primary" id="startBtn" type="button">Start camera</button>
+                <button class="btn btn-primary" id="captureBtn" type="button" disabled>Capture</button>
+                <a class="btn btn-outline-secondary" href="{{ url_for('customer.dashboard') }}">Back</a>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="border rounded p-3 bg-body">
+                <div class="fw-semibold mb-2">Preview</div>
+                <canvas id="canvas" class="w-100 border rounded" width="320" height="240"></canvas>
+                <form class="mt-3" method="post">
+                  <input type="hidden" name="image_data" id="image_data" />
+                  <button class="btn btn-success w-100" type="submit" id="saveBtn" disabled>Save capture</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const startBtn = document.getElementById('startBtn');
+    const captureBtn = document.getElementById('captureBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const imageDataInput = document.getElementById('image_data');
+
+    let stream = null;
+
+    async function startCamera() {
+      stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      video.srcObject = stream;
+      captureBtn.disabled = false;
+    }
+
+    function captureFrame() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.drawImage(video, 0, 0, w, h);
+      // JPEG keeps payload small to avoid "Request Entity Too Large"
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+      imageDataInput.value = dataUrl;
+      saveBtn.disabled = false;
+    }
+
+    startBtn.addEventListener('click', async () => {
+      try {
+        await startCamera();
+      } catch (e) {
+        alert('Camera permission denied or not available.');
+      }
+    });
+
+    captureBtn.addEventListener('click', () => captureFrame());
+
+    window.addEventListener('beforeunload', () => {
+      if (stream) stream.getTracks().forEach(t => t.stop());
+    });
+  </script>
+{% endblock %}

@@ -1,0 +1,13 @@
+:root {
+  --card-radius: 14px;
+}
+
+.card {
+  border-radius: var(--card-radius);
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

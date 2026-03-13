@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="d-flex align-items-start justify-content-between flex-wrap gap-2 mb-3">
+    <div>
+      <h1 class="h4 fw-semibold mb-1">Review Application #{{ application.id }}</h1>
+      <div class="text-muted">Customer: {{ application.user.full_name }} ({{ application.user.email }})</div>
+    </div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('officer.dashboard') }}">Back</a>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="h6 fw-semibold">Application details</h2>
+          <div class="row g-2 small">
+            <div class="col-md-6"><span class="text-muted">Account type:</span> {{ application.account_type }}</div>
+            <div class="col-md-6"><span class="text-muted">Phone:</span> {{ application.phone }}</div>
+            <div class="col-12"><span class="text-muted">Address:</span> {{ application.address }}</div>
+          </div>
+
+          <hr />
+          <h2 class="h6 fw-semibold">AI verification</h2>
+          {% if application.ai_result %}
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge {{ 'text-bg-success' if application.ai_result=='pass' else 'text-bg-danger' }}">{{ application.ai_result|upper }}</span>
+              <span class="text-muted small">{{ application.ai_reason }}</span>
+            </div>
+          {% else %}
+            <div class="text-muted small">Not run yet.</div>
+          {% endif %}
+
+          <hr />
+          <h2 class="h6 fw-semibold">Officer decision</h2>
+          <form method="post" action="{{ url_for('officer.decision', app_id=application.id) }}">
+            <div class="mb-2">
+              <label class="form-label small">Decision</label>
+              <select class="form-select" name="decision" required>
+                <option value="approved">Approve</option>
+                <option value="rejected">Reject</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small">Notes (optional)</label>
+              <textarea class="form-control" name="notes" rows="3" placeholder="Reason / remarks..."></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Save decision</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <h2 class="h6 fw-semibold">KYC documents</h2>
+          {% if application.documents %}
+            <div class="list-group">
+              {% for d in application.documents %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="fw-semibold">{{ d.doc_type.replace('_',' ')|title }}</div>
+                    <div class="text-muted small">{{ d.original_filename }}</div>
+                  </div>
+                  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('officer.officer_download_doc', doc_id=d.id) }}">Download</a>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="text-muted">No documents uploaded.</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="h6 fw-semibold">Iris capture</h2>
+          {% if application.iris_capture %}
+            <img class="img-fluid rounded border" alt="Iris capture" src="{{ url_for('officer.view_iris_officer', app_id=application.id) }}" />
+            <div class="text-muted small mt-2">Captured: {{ application.iris_capture.captured_at }}</div>
+          {% else %}
+            <div class="text-muted">No iris capture.</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

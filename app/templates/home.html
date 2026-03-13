@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="p-4 p-md-5 mb-4 rounded-3 bg-white shadow-sm">
+    <div class="container-fluid py-2">
+      <h1 class="display-6 fw-semibold">Digital Bank Account Opening System</h1>
+      <p class="lead mb-3">
+        Apply for a bank account anytime, upload KYC documents, complete laptop-camera iris verification (simulation),
+        and track your approval status—without visiting a branch.
+      </p>
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Create customer account</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('auth.login') }}">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">1) Online Application</h5>
+          <p class="card-text">Fill account details and submit from your dashboard.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">2) KYC Upload</h5>
+          <p class="card-text">Upload ID proof and address proof (PDF/JPG/PNG).</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">3) Iris Verification</h5>
+          <p class="card-text">Capture via laptop camera (simulation) and attach to the application.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">4) AI Document Verification</h5>
+          <p class="card-text">Runs automated checks when you submit (basic heuristics; can be upgraded).</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">5) Officer Dashboard</h5>
+          <p class="card-text">Officer reviews docs + iris capture and approves/rejects.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">6) Customer Dashboard</h5>
+          <p class="card-text">Track status and download uploaded documents anytime.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
